@@ -3,6 +3,8 @@ import { Link } from "react-router-dom"
 import { StackContainer, StackCard } from "stack-on-scroll"
 import Button from "@/components/Button"
 import ProjectVisual from "@/components/ProjectVisual"
+import RollingNumber from "@/components/RollingNumber"
+import ScrambleText from "@/components/ScrambleText"
 import SectionHeading from "@/components/SectionHeading"
 import StatusStamp from "@/components/StatusStamp"
 import TapeMarquee from "@/components/TapeMarquee"
@@ -121,7 +123,7 @@ function ProjectCard({
         aria-hidden="true"
         className="pointer-events-none absolute -right-3 -top-8 select-none font-display text-[clamp(150px,19vw,260px)] font-bold uppercase leading-[0.8] tracking-[-0.07em] text-transparent opacity-[0.10] [-webkit-text-stroke:2px_currentColor]"
       >
-        {project.number}
+        <RollingNumber value={project.number} />
       </span>
 
       <header
@@ -129,11 +131,13 @@ function ProjectCard({
       >
         <span className="sr-only">{dict.contact.statusLabel} {project.status}</span>
         <span className="inline-flex items-baseline gap-1.5 text-[clamp(15px,1.3vw,19px)]">
-          {project.number}
+          <RollingNumber value={project.number} />
           <span className="opacity-40" aria-hidden="true">
             /
           </span>
-          <span className="text-[0.78em] opacity-70">{total}</span>
+          <span className="text-[0.78em] opacity-70">
+            <RollingNumber value={total} />
+          </span>
         </span>
         <span className="mr-auto inline-flex items-center gap-2 uppercase">
           <span
@@ -144,7 +148,7 @@ function ProjectCard({
         </span>
         <Barcode />
         <span className="border-3 border-ink bg-surface px-2.5 py-1 text-ink shadow-hard-xs">
-          {project.year}
+          <RollingNumber value={project.year} />
         </span>
       </header>
 
@@ -155,7 +159,7 @@ function ProjectCard({
               id={titleId}
               className={`m-0 break-words font-display text-[clamp(40px,5.6vw,88px)] uppercase leading-[0.9] tracking-[-0.05em] [text-shadow:5px_5px_0_var(--misprint)] transition-transform duration-300 ${ease} group-hover:-translate-y-1 max-mob:text-[clamp(40px,14vw,60px)]`}
             >
-              {project.title}
+              <ScrambleText value={project.title} />
             </h3>
             <p className="mt-2.5 max-w-[42ch] text-[clamp(14px,1.2vw,17px)] font-bold leading-[1.35]">
               {dash(project.subtitle)}
@@ -236,7 +240,7 @@ function ProjectCard({
               className="absolute -left-2 -top-3 z-[4] h-6 w-[72px] rotate-[-7deg] bg-yellow/95 shadow-[2px_2px_0_rgba(0,0,0,0.35)] max-mob:-left-1 max-mob:-top-2 max-mob:w-[56px]"
             />
             <span className="absolute left-4 top-3 z-[5] -rotate-3 border-3 border-ink bg-white px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-black shadow-hard-xs">
-              FIG. {project.number}
+              <RollingNumber value={`FIG. ${project.number}`} />
             </span>
             <span
               aria-hidden="true"
@@ -264,7 +268,7 @@ function ProjectCard({
               aria-hidden="true"
               className="absolute -bottom-3 left-4 z-[4] rotate-1 border-2 border-ink bg-white px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-black shadow-hard-xs max-mob:-bottom-2"
             >
-              Exhibit {project.number} / {total}
+              <RollingNumber value={`Exhibit ${project.number} / ${total}`} />
             </span>
           </div>
 
@@ -278,7 +282,7 @@ function ProjectCard({
                   className="block overflow-hidden font-display text-[clamp(16px,2vw,28px)] font-bold leading-tight tracking-[-0.04em] [overflow-wrap:anywhere]"
                   style={{ fontSize: metric.value.length > 9 ? "clamp(13px, 1.15vw, 17px)" : undefined }}
                 >
-                  {dash(metric.value)}
+                  <RollingNumber value={dash(metric.value)} />
                 </strong>
                 <span className="mt-1 block text-[8px] font-bold uppercase leading-[1.15] tracking-[0.04em] opacity-70">
                   {dash(metric.label)}
@@ -344,9 +348,9 @@ export default function Projects() {
           tone="pink"
           title={
             <>
-              {dict.work.titlePart1}
+              <ScrambleText value={dict.work.titlePart1} />
               <span className="[text-shadow:5px_5px_0_var(--blue)]">
-                {dict.work.titleAccent}
+                <ScrambleText value={dict.work.titleAccent} />
               </span>
             </>
           }
@@ -391,7 +395,9 @@ export default function Projects() {
                   aria-hidden="true"
                   className="font-mono text-[10px] tabular-nums opacity-60"
                 >
-                  {String(counts[value]).padStart(2, "0")}
+                  <RollingNumber
+                    value={String(counts[value]).padStart(2, "0")}
+                  />
                 </span>
                 <span className="sr-only">{counts[value]} {dict.work.countAll}</span>
               </ToggleGroupItem>

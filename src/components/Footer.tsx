@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom"
+import RollingNumber from "@/components/RollingNumber"
+import ScrambleText from "@/components/ScrambleText"
 import dict from "@/i18n/dict"
 import { useContent } from "@/data/use-content"
 
@@ -80,7 +82,7 @@ export default function Footer() {
                   aria-hidden="true"
                   className="mr-2 font-mono text-[9px] opacity-50"
                 >
-                  {String(index + 1).padStart(2, "0")}
+                  <RollingNumber value={String(index + 1).padStart(2, "0")} />
                 </span>
                 {dict.footer[item.labelKey]}
               </Link>
@@ -113,7 +115,8 @@ export default function Footer() {
           className={`${container} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em]`}
         >
           <span>
-            © 2026 {profile.name.toUpperCase()}. {dict.footer.rights}
+            © <RollingNumber value={2026} /> {profile.name.toUpperCase()}.{" "}
+            {dict.footer.rights}
           </span>
           <span className="flex items-center gap-3">
             <Barcode />
@@ -133,7 +136,7 @@ export default function Footer() {
           aria-hidden="true"
           className="pointer-events-none relative m-0 -mb-[0.2em] -mt-2 select-none text-center font-display text-[clamp(120px,30vw,420px)] font-bold leading-[0.72] tracking-[-0.07em] text-panel-foreground [text-shadow:14px_14px_0_var(--yellow)]"
         >
-          {profile.wordmark}
+          <ScrambleText value={profile.wordmark} />
           <span className="text-yellow">.</span>
         </p>
       </div>

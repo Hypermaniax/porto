@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react"
 import Button from "@/components/Button"
+import RollingNumber from "@/components/RollingNumber"
+import ScrambleText from "@/components/ScrambleText"
 import SectionHeading from "@/components/SectionHeading"
 import { Badge } from "@/components/ui/badge"
 import dict from "@/i18n/dict"
@@ -45,11 +47,11 @@ export default function About() {
           tone="blue"
           title={
             <>
-              {dict.about.titlePart1}
+              <ScrambleText value={dict.about.titlePart1} />
               <span className="[text-shadow:5px_5px_0_var(--blue)]">
-                {dict.about.titleAccent}
+                <ScrambleText value={dict.about.titleAccent} />
               </span>
-              {dict.about.titlePart2}
+              <ScrambleText value={dict.about.titlePart2} />
             </>
           }
           description={dict.about.description}
@@ -73,7 +75,7 @@ export default function About() {
                     +
                   </span>
                   <strong className="font-display text-[clamp(38px,4.2vw,64px)] leading-[0.85] tracking-[-0.05em] [text-shadow:4px_4px_0_var(--misprint)]">
-                    {stat.value}
+                    <RollingNumber value={stat.value} />
                   </strong>
                   <span className="mt-4 text-[11px] font-bold uppercase tracking-[0.08em]">
                     {stat.label}

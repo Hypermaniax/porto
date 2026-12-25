@@ -86,6 +86,17 @@ export default function PindahWipe() {
     }
   }, [])
 
+  // gerbang untuk animasi teks (ScrambleText): selama tirai menyapu,
+  // teks halaman baru menunggu dulu supaya efeknya terlihat utuh.
+  useEffect(() => {
+    const root = document.documentElement
+    if (fase === "diam") root.classList.remove("pindah-aktif")
+    else root.classList.add("pindah-aktif")
+  }, [fase])
+  useEffect(() => {
+    return () => document.documentElement.classList.remove("pindah-aktif")
+  }, [])
+
   if (fase === "diam") return null
 
   return (

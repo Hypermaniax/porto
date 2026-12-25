@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm"
+import ScrambleText from "@/components/ScrambleText"
 import SectionHeading from "@/components/SectionHeading"
 import dict from "@/i18n/dict"
 import { misprintColor } from "@/data/portfolio"
@@ -72,9 +73,9 @@ export default function Contact() {
           tone="blue"
           title={
             <>
-              {dict.contact.titlePart1}
+              <ScrambleText value={dict.contact.titlePart1} />
               <span className="[text-shadow:5px_5px_0_var(--pink)]">
-                {dict.contact.titleAccent}
+                <ScrambleText value={dict.contact.titleAccent} />
               </span>
             </>
           }

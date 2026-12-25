@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import RollingNumber from "@/components/RollingNumber"
 import { cn } from "@/lib/utils"
 
 export type SectionTone = "yellow" | "pink" | "blue" | "mint"
@@ -48,7 +49,7 @@ export default function SectionHeading({
         {counter && (
           <aside className="flex flex-col items-end text-right max-tab:items-start max-tab:text-left">
             <strong className="font-display text-[clamp(56px,7vw,104px)] leading-[0.8] tracking-[-0.08em]">
-              {counter}
+              <RollingNumber value={counter} />
             </strong>
             {counterLabel && (
               <span className="mt-2 text-[11px] font-bold">{counterLabel}</span>

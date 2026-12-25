@@ -1,4 +1,6 @@
 import { useMemo, useState, type CSSProperties } from "react"
+import RollingNumber from "@/components/RollingNumber"
+import ScrambleText from "@/components/ScrambleText"
 import SectionHeading from "@/components/SectionHeading"
 import TechLogo from "@/components/TechLogo"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -100,11 +102,11 @@ export default function TechStack() {
           tone="mint"
           title={
             <>
-              {dict.stack.titlePart1}
+              <ScrambleText value={dict.stack.titlePart1} />
               <span className="[text-shadow:5px_5px_0_var(--mint)]">
-                {dict.stack.titleAccent}
+                <ScrambleText value={dict.stack.titleAccent} />
               </span>
-              {dict.stack.titlePart2}
+              <ScrambleText value={dict.stack.titlePart2} />
             </>
           }
           description={dict.stack.description}
@@ -138,7 +140,9 @@ export default function TechStack() {
                   aria-hidden="true"
                   className="font-mono text-[10px] tabular-nums opacity-60"
                 >
-                  {String(counts[value]).padStart(2, "0")}
+                  <RollingNumber
+                    value={String(counts[value]).padStart(2, "0")}
+                  />
                 </span>
                 <span className="sr-only">{counts[value]} {dict.stack.countAll}</span>
               </ToggleGroupItem>
@@ -165,12 +169,16 @@ export default function TechStack() {
                     aria-hidden="true"
                     className="pointer-events-none absolute -bottom-6 -right-1 select-none font-display text-[92px] font-bold leading-none tracking-[-0.06em] text-transparent opacity-[0.18] [-webkit-text-stroke:2px_currentColor]"
                   >
-                    {String(index + 1).padStart(2, "0")}
+                    <RollingNumber
+                      value={String(index + 1).padStart(2, "0")}
+                    />
                   </span>
 
                   <div className="relative flex items-start justify-between gap-2">
                     <span className="font-mono text-[10px] font-bold tracking-[0.08em]">
-                      {String(index + 1).padStart(2, "0")}
+                      <RollingNumber
+                        value={String(index + 1).padStart(2, "0")}
+                      />
                     </span>
                     <span className="-rotate-2 border-2 border-black bg-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-black shadow-[3px_3px_0_#000]">
                       {item.category}

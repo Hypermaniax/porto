@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom"
 import Button from "@/components/Button"
+import RollingNumber from "@/components/RollingNumber"
 import ThemeToggle from "@/components/ThemeToggle"
 import {
   Sheet,
@@ -67,7 +68,7 @@ export default function Header() {
                   aria-hidden="true"
                   className="mr-1.5 align-super font-mono text-[9px] tracking-normal opacity-50"
                 >
-                  {String(index + 1).padStart(2, "0")}
+                  <RollingNumber value={String(index + 1).padStart(2, "0")} />
                 </span>
                 {item.label}
               </Link>
@@ -111,7 +112,7 @@ export default function Header() {
 
                 <div className="relative z-10 flex items-center justify-between border-b-3 border-black px-5 py-5 sm:px-10">
                   <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em]">
-                    Menu / 05
+                    <RollingNumber value={`Menu / ${String(navItems.length).padStart(2, "0")}`} />
                   </span>
                   <div className="flex items-center gap-3">
                     <ThemeToggle />
@@ -155,7 +156,9 @@ export default function Header() {
                             (isActive ? "bg-black text-yellow" : "")
                           }
                         >
-                          {String(index + 1).padStart(2, "0")}
+                          <RollingNumber
+                            value={String(index + 1).padStart(2, "0")}
+                          />
                         </span>
                         <span className="font-display text-[clamp(40px,12vw,104px)] font-bold uppercase leading-[0.9] tracking-[-0.055em]">
                           {item.label}

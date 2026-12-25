@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react"
+import RollingNumber from "@/components/RollingNumber"
+import ScrambleText from "@/components/ScrambleText"
 import SectionHeading from "@/components/SectionHeading"
 import dict from "@/i18n/dict"
 import { accentColorClass, misprintColor } from "@/data/portfolio"
@@ -34,7 +36,7 @@ export default function Certifications() {
           tone="blue"
           title={
             <span className="[text-shadow:5px_5px_0_var(--pink)]">
-              {dict.education.title}
+              <ScrambleText value={dict.education.title} />
             </span>
           }
           description={dict.education.description}
@@ -70,21 +72,25 @@ export default function Certifications() {
                     aria-hidden="true"
                     className="pointer-events-none absolute -bottom-7 -right-1 select-none font-display text-[clamp(90px,10vw,150px)] font-bold uppercase leading-[0.8] tracking-[-0.07em] text-transparent opacity-[0.12] [-webkit-text-stroke:2px_currentColor]"
                   >
-                    {certification.date.slice(-4)}
+                    <RollingNumber value={certification.date.slice(-4)} />
                   </span>
 
                   <div className="relative flex items-start justify-between gap-4">
                     <span className="font-display text-[clamp(40px,4.6vw,72px)] font-bold leading-none tracking-[-0.05em] [text-shadow:5px_5px_0_var(--misprint)]">
-                      {String(index + 1).padStart(2, "0")}
+                      <RollingNumber
+                        value={String(index + 1).padStart(2, "0")}
+                      />
                     </span>
                     <span className="-rotate-2 border-2 border-black bg-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-black shadow-[3px_3px_0_#000]">
-                      FILE {String(index + 1).padStart(2, "0")}
+                      <RollingNumber
+                        value={`FILE ${String(index + 1).padStart(2, "0")}`}
+                      />
                     </span>
                   </div>
 
                   <div className="mt-auto flex flex-col gap-3 pt-6">
                     <h3 className="m-0 max-w-[20ch] font-display text-[clamp(24px,2.6vw,40px)] uppercase leading-[0.95] tracking-[-0.04em]">
-                      {certification.title}
+                      <ScrambleText value={certification.title} />
                     </h3>
                     <p className="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold uppercase tracking-[0.06em]">
                       <span className="border-2 border-ink bg-white px-2 py-0.5 text-[10px] tracking-[0.1em] text-black shadow-hard-xs">
@@ -97,7 +103,7 @@ export default function Certifications() {
                         className="border-2 border-ink bg-white px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.08em] text-black shadow-hard-xs"
                         dateTime={certification.date.replace(/–/g, "-")}
                       >
-                        {certification.date}
+                        <RollingNumber value={certification.date} />
                       </time>
 
                       <span

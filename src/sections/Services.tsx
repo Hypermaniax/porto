@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties } from "react"
+import RollingNumber from "@/components/RollingNumber"
+import ScrambleText from "@/components/ScrambleText"
 import SectionHeading from "@/components/SectionHeading"
 import TechLogo from "@/components/TechLogo"
 import dict from "@/i18n/dict"
@@ -35,11 +37,11 @@ export default function Services() {
           tone="yellow"
           title={
             <>
-              {dict.services.titlePart1}
+              <ScrambleText value={dict.services.titlePart1} />
               <span className="[text-shadow:5px_5px_0_var(--pink)]">
-                {dict.services.titleAccent}
+                <ScrambleText value={dict.services.titleAccent} />
               </span>
-              {dict.services.titlePart2}
+              <ScrambleText value={dict.services.titlePart2} />
             </>
           }
           description={dict.services.description}
@@ -81,7 +83,7 @@ export default function Services() {
 
                   <div className="flex items-start justify-between gap-4">
                     <span className="font-display text-[clamp(40px,4.6vw,72px)] font-bold leading-none tracking-[-0.05em] [text-shadow:5px_5px_0_var(--misprint)]">
-                      {service.number}
+                      <RollingNumber value={service.number} />
                     </span>
                     <span
                       aria-hidden="true"
@@ -100,7 +102,7 @@ export default function Services() {
                   >
                     <div className={wide ? "md:max-w-[46ch]" : ""}>
                       <h3 className="m-0 font-display text-[clamp(30px,3.2vw,50px)] uppercase leading-[0.92] tracking-[-0.05em]">
-                        {service.title}
+                        <ScrambleText value={service.title} />
                       </h3>
                       <p className="mt-4 max-w-[52ch] text-sm leading-[1.6]">
                         {service.description}

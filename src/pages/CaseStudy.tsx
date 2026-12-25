@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom"
 import Button from "@/components/Button"
 import JsonLd from "@/components/JsonLd"
 import ProjectVisual from "@/components/ProjectVisual"
+import RollingNumber from "@/components/RollingNumber"
+import ScrambleText from "@/components/ScrambleText"
 import TapeMarquee from "@/components/TapeMarquee"
 import { Badge } from "@/components/ui/badge"
 import dict from "@/i18n/dict"
@@ -75,7 +77,7 @@ function CaseTitle({
   return (
     <div className="relative mb-[clamp(40px,5vw,72px)] pt-7" data-reveal>
       <span className="absolute left-1 top-0 z-20 -rotate-3 border-3 border-ink bg-ink px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-panel-foreground shadow-hard-xs">
-        {meta}
+        <RollingNumber value={meta} />
       </span>
 
       <div className="flex items-end justify-between gap-6">
@@ -87,7 +89,7 @@ function CaseTitle({
             {title}
           </span>
           <h2 className="relative m-0 font-display text-[clamp(40px,6.4vw,96px)] font-bold uppercase leading-[0.9] tracking-[-0.06em] [text-shadow:6px_6px_0_var(--misprint)] max-mob:text-[clamp(34px,12vw,54px)]">
-            {title}
+            <ScrambleText value={title} />
           </h2>
           <span
             aria-hidden="true"
@@ -98,7 +100,7 @@ function CaseTitle({
         {counter && (
           <aside className="shrink-0 text-right max-mob:hidden">
             <strong className="block font-display text-[clamp(72px,10vw,160px)] font-bold leading-[0.72] tracking-[-0.08em] text-transparent [-webkit-text-stroke:3px_var(--ink)]">
-              {counter}
+              <RollingNumber value={counter} />
             </strong>
             {counterLabel && (
               <span className="mt-2 inline-block -rotate-3 border-3 border-ink bg-ink px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-panel-foreground">
@@ -281,7 +283,7 @@ export default function CaseStudy() {
               style={{ color: "transparent" }}
               data-parallax="90"
             >
-              {project.number}
+              <RollingNumber value={project.number} />
             </span>
           </div>
 
@@ -298,7 +300,7 @@ export default function CaseStudy() {
                 {project.category}
               </Badge>
               <Badge variant="neutral" className="text-[11px] font-bold">
-                {project.year}
+                <RollingNumber value={project.year} />
               </Badge>
               <Badge
                 variant="neutral"
@@ -307,7 +309,7 @@ export default function CaseStudy() {
                 {project.status}
               </Badge>
               <span className="ml-auto inline-flex items-center gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.18em] opacity-70 max-tab:ml-0">
-                CASE FILE №{project.number}
+                <RollingNumber value={`CASE FILE №${project.number}`} />
                 <span
                   aria-hidden="true"
                   className="inline-flex h-4 items-stretch gap-[2px] opacity-80"
@@ -324,7 +326,7 @@ export default function CaseStudy() {
             </div>
 
             <h1 className="relative m-0 mt-5 break-words font-display text-[clamp(48px,9vw,132px)] font-bold uppercase leading-[0.86] tracking-[-0.06em] [text-shadow:6px_6px_0_var(--misprint)] max-mob:text-[clamp(34px,10.5vw,52px)] max-mob:[text-shadow:4px_4px_0_var(--misprint)]">
-              {project.title}
+              <ScrambleText value={project.title} />
             </h1>
 
             <p className="mt-6 max-w-[56ch] text-[clamp(16px,1.6vw,22px)] font-bold leading-[1.5]">
@@ -413,11 +415,11 @@ export default function CaseStudy() {
                       </dt>
                       {item.accent ? (
                         <dd className="m-0 mt-4 w-fit -rotate-3 border-3 border-ink bg-surface px-3 py-1.5 font-display text-[clamp(22px,2.6vw,42px)] font-bold uppercase leading-none tracking-[-0.03em] text-ink shadow-hard-xs">
-                          {item.detail}
+                          <RollingNumber value={item.detail} />
                         </dd>
                       ) : (
                         <dd className="m-0 mt-4 break-words font-display text-[clamp(21px,2.4vw,42px)] font-bold uppercase leading-[1] tracking-[-0.04em]">
-                          {item.detail}
+                          <RollingNumber value={item.detail} />
                         </dd>
                       )}
                     </div>
@@ -428,7 +430,9 @@ export default function CaseStudy() {
                   className="flex items-center gap-3 border-t-3 border-ink bg-ink px-3 py-2 text-panel-foreground"
                 >
                   <span className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] opacity-80">
-                    REF {project.number} · {project.status}
+                    <RollingNumber
+                      value={`REF ${project.number} · ${project.status}`}
+                    />
                   </span>
                   <span className="ml-auto flex h-4 items-stretch gap-[2px] opacity-90">
                     {[2, 1, 3, 1, 2, 3, 1, 2, 3, 1, 2].map((w, i) => (
@@ -480,7 +484,9 @@ export default function CaseStudy() {
                 />
 
                 <span className="absolute bottom-6 left-5 z-20 inline-block -rotate-3 border-3 border-ink bg-surface px-3 py-2 text-[11px] font-bold uppercase tracking-[0.1em] shadow-hard-xs">
-                  {project.category} · {project.year}
+                  <RollingNumber
+                    value={`${project.category} · ${project.year}`}
+                  />
                 </span>
               </div>
               <figcaption className="mt-7 flex items-center gap-3">
@@ -489,7 +495,9 @@ export default function CaseStudy() {
                   className="h-8 w-24 shrink-0 [background-image:repeating-linear-gradient(90deg,var(--ink)_0_2px,transparent_2px_4px,var(--ink)_4px_5px,transparent_5px_9px)]"
                 />
                 <span className="min-w-0 break-words font-mono text-[10px] font-bold uppercase tracking-[0.1em] opacity-70">
-                  FIG. {project.number} — {project.title} · {project.year}
+                  <RollingNumber
+                    value={`FIG. ${project.number} — ${project.title} · ${project.year}`}
+                  />
                 </span>
               </figcaption>
             </figure>
@@ -658,7 +666,7 @@ export default function CaseStudy() {
                   >
                     <div className="relative flex flex-col items-center">
                       <span className="grid size-[clamp(48px,5vw,64px)] shrink-0 place-items-center border-3 border-ink bg-mint font-display text-[clamp(20px,2vw,28px)] font-bold text-black [box-shadow:4px_4px_0_var(--misprint)]">
-                        {stepNumber}
+                        <RollingNumber value={stepNumber} />
                       </span>
                       {!isLast && (
                         <span
@@ -675,7 +683,7 @@ export default function CaseStudy() {
                         aria-hidden="true"
                         className="pointer-events-none absolute -bottom-3 right-1 select-none font-display text-[clamp(64px,9vw,132px)] font-bold leading-[0.68] tracking-[-0.06em] text-transparent opacity-[0.09] [-webkit-text-stroke:2px_var(--ink)]"
                       >
-                        {stepNumber}
+                        <RollingNumber value={stepNumber} />
                       </span>
 
                       <span
@@ -686,9 +694,9 @@ export default function CaseStudy() {
                       </span>
 
                       <div className="relative flex items-center gap-3">
-                        <span className="w-fit border-2 border-ink bg-mint px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-black">
-                          STEP {stepNumber}
-                        </span>
+                    <span className="w-fit border-2 border-ink bg-mint px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-black">
+                      <RollingNumber value={`STEP ${stepNumber}`} />
+                    </span>
                         <span
                           aria-hidden="true"
                           className="h-3 flex-1 opacity-30 [background-image:repeating-linear-gradient(90deg,#000_0_1px,transparent_1px_3px,#000_3px_4px,transparent_4px_8px)]"
@@ -803,7 +811,7 @@ export default function CaseStudy() {
                       aria-hidden="true"
                       className="absolute -left-2 -top-3 z-20 -rotate-6 border-[3px] border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-panel-foreground"
                     >
-                      METRIC {metricNumber}
+                      <RollingNumber value={`METRIC ${metricNumber}`} />
                     </span>
                     <span
                       aria-hidden="true"
@@ -816,7 +824,7 @@ export default function CaseStudy() {
                       className="relative block overflow-hidden font-display text-[clamp(42px,4.6vw,74px)] font-bold leading-[0.9] tracking-[-0.06em] [overflow-wrap:anywhere]"
                       style={{ fontSize: metric.value.length > 9 ? "clamp(30px, 3vw, 46px)" : undefined }}
                     >
-                      {dash(metric.value)}
+                      <RollingNumber value={dash(metric.value)} />
                     </strong>
 
                     <span className="flex items-center gap-3">
@@ -926,7 +934,7 @@ export default function CaseStudy() {
 
                   <figcaption className="relative z-10 mt-5 flex items-center gap-3 border-[4px] border-ink bg-ink px-3 py-2 text-panel-foreground">
                     <span className="shrink-0 border-[3px] border-panel-foreground px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-                      FIG. {plate}
+                      <RollingNumber value={`FIG. ${plate}`} />
                     </span>
                     <span className="min-w-0 flex-1 text-[11px] font-bold">
                       {dash(item.caption)}
@@ -1003,7 +1011,9 @@ export default function CaseStudy() {
                       className={`mt-auto flex items-center gap-3 border-t-3 border-ink pt-3 ${isPrev ? "" : "flex-row-reverse"}`}
                     >
                       <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] opacity-70">
-                        {target.category} · {target.year}
+                        <RollingNumber
+                          value={`${target.category} · ${target.year}`}
+                        />
                       </span>
                       <span
                         aria-hidden="true"
@@ -1127,7 +1137,9 @@ export default function CaseStudy() {
                       aria-hidden="true"
                       className="absolute left-4 top-4 z-30 -rotate-3 border-3 border-ink bg-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-panel-foreground shadow-hard-xs"
                     >
-                      PLATE {plate} · {zoomPos + 1}/{banyakFoto}
+                      <RollingNumber
+                        value={`PLATE ${plate} · ${zoomPos + 1}/${banyakFoto}`}
+                      />
                     </span>
                     <button
                       type="button"
@@ -1183,7 +1195,7 @@ export default function CaseStudy() {
                   {/* keterangan kartu: bar hitam solid ala caption grid */}
                   <figcaption className="relative z-10 mt-[max(16px,1.6vw)] flex flex-wrap items-center gap-3 border-[4px] border-ink bg-ink px-3 py-2 text-panel-foreground">
                     <span className="shrink-0 border-[3px] border-panel-foreground px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-                      FIG. {plate}
+                      <RollingNumber value={`FIG. ${plate}`} />
                     </span>
                     <span className="min-w-0 flex-1 font-mono text-[11px] font-bold uppercase tracking-[0.04em]">
                       {dash(item.caption)}

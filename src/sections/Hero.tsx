@@ -2,6 +2,7 @@ import { useState } from "react"
 import AvailableBadge from "@/components/AvailableBadge"
 import Button from "@/components/Button"
 import Marquee from "@/components/ui/marquee"
+import ScrambleText from "@/components/ScrambleText"
 import TechLogo from "@/components/TechLogo"
 import dict from "@/i18n/dict"
 import { useContent } from "@/data/use-content"
@@ -62,7 +63,7 @@ export default function Hero() {
               {dict.hero.greeting}
             </span>
             <span className="relative inline-block pb-[0.08em] [text-shadow:6px_6px_0_var(--blue)] after:absolute after:bottom-0 after:left-0 after:right-[0.1em] after:h-[10px] after:bg-pink after:content-[''] max-mob:after:h-[7px]">
-              {profile.name.toUpperCase()}
+              <ScrambleText value={profile.name.toUpperCase()} delay={220} />
             </span>
           </h1>
 
